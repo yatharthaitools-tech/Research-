@@ -75,10 +75,18 @@ def main():
         jobs.append(({"flowCode": "X", "period": ",".join(cur), "partnerCode": 0, "cmdCode": c}, "cur"))
 
     parts, done = [], 0
-    def run(j):
-        return slim(get(j[0]), j[1])
+    os.makedirs(".cache_fy", exist_ok=True)  # finished requests are kept so a re-run resumes
+
+    def run(ij):
+        i, j = ij
+        f = f".cache_fy/{a.fy}_{i}.pkl"
+        if os.path.exists(f):
+            return pd.read_pickle(f)
+        d = slim(get(j[0]), j[1])
+        d.to_pickle(f)
+        return d
     with ThreadPoolExecutor(1) as ex:
-        for df in ex.map(run, jobs):
+        for df in ex.map(run, list(enumerate(jobs))):
             parts.append(df)
             done += 1
             if done % 10 == 0:

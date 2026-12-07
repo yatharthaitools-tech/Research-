@@ -1,2 +1,3 @@
 *.log
 nohup.out
+.cache_fy/
