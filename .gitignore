@@ -1,3 +1,4 @@
 *.log
 nohup.out
 .cache_fy/
+.cache_monthly/
